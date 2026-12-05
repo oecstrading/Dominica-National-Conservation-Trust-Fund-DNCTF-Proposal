@@ -400,6 +400,11 @@
     .hero{padding:40px 0 32px}
     .instrument-grid{grid-template-columns:1fr}
   }
+  #deliverable-d4{scroll-margin-top:5rem}
+  .d4-workbook{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem;margin:0 0 1rem;padding:.75rem;background:#e8eefc;border:1px solid #bacaf2;border-radius:.5rem}
+  .d4-workbook a{display:inline-block;background:#153c83;color:white;padding:.55rem .85rem;border-radius:.35rem;font-weight:700;text-decoration:underline}
+  .d4-workbook p{margin:0}
+  @media print{.d4-workbook a{background:white;color:#153c83;padding:0}}
 </style>
 </head>
 <body>
@@ -783,17 +788,19 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="deliverable-d4">
         <div class="head">
           <span class="ref">D4</span>
           <h4>NCTF MEL Guide, Toolkit &amp; Database</h4>
           <span class="pill grey">10 days · 40%</span>
         </div>
         <div class="body">
+          <div class="d4-workbook">
+            <a href="./DNCTF%20MEL%20Database%20ExecutiveDashboardPrototype.xlsx" download="DNCTF MEL Database ExecutiveDashboardPrototype.xlsx">Download D4 Excel prototype (.xlsx)</a>
+            <p>Review the proposed MEL database and executive dashboard.</p>
+          </div>
           <p>A practitioner-oriented Guide and Toolkit with standardized templates and a <strong>configured Excel/Sheets relational database and KPI dashboard</strong>. Includes data dictionary, user guidance, automated calculations where feasible, and a resource integration matrix identifying CORE MEAL resources retained, adapted, integrated or superseded. The complete package is delivered in <strong>English, French and Spanish</strong> to support wider NCTF applicability.</p>
           <p><strong>Technical build:</strong> Dr. Thomas Plocoste configures the relational data structure, validation rules, formula logic, dashboard and documentation under the Lead Consultant’s functional specifications and quality assurance. His native French fluency supports the French-language package directly; Spanish is delivered through the approved translation line.</p>
-          <p><a class="printbtn" href="./DNCTF%20MEL%20Database%20ExecutiveDashboardPrototype.xlsx" download="DNCTF MEL Database ExecutiveDashboardPrototype.xlsx">Download D4 Excel work sample (.xlsx)</a></p>
-          <p>This prototype lets the selection committee review the proposed MEL database and executive dashboard for Deliverable D4.</p>
           <div class="accept"><strong>Deliverable:</strong> NCTF MEL Guide and Toolkit; integration matrix; configured MEL Database/Tracker and dashboard; standardized MEL and reporting templates; data dictionary and user guidance — in English, French and Spanish.</div>
         </div>
       </article>
