@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRAB DNCTF MEL Consultancy — Proposal Response</title>
+<meta name="description" content="Technical proposal response for the CBF CRAB Project Institutional & MEL System Strengthening Consultancy supporting the Dominica National Conservation Trust Fund (DNCTF). Lead Consultant: Butlington Cuthbert John, PMP. Specialized IT Partner: Dr. Thomas Plocoste.">
+<style>
+  :root{
+    --navy:#0d2a5c;
+    --navy-2:#173f8f;
+    --blue:#1d4ed8;
+    --blue-soft:#e8eefc;
+    --green:#0f8a4d;
+    --green-soft:#e6f4ec;
+    --ink:#1a2233;
+    --muted:#5b6577;
+    --line:#dde3ec;
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(13,42,92,.06), 0 8px 24px -16px rgba(13,42,92,.25);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:64px}
+  body{
+    margin:0;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.62;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(135deg,#0a2350 0%,#173f8f 55%,#0f8a4d 145%);
+    color:#fff;
+    padding:56px 0 44px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; right:-120px; top:-120px;
+    width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%);
+  }
+  .kicker{
+    display:inline-block;
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-weight:700;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.28);
+    padding:6px 12px;
+    border-radius:999px;
+    margin-bottom:16px;
+  }
+  .hero h1{
+    font-size:clamp(1.6rem,3.6vw,2.45rem);
+    line-height:1.18;
+    margin:0 0 10px;
+    letter-spacing:-.01em;
+    max-width:22ch;
+  }
+  .hero .lede{
+    font-size:1.02rem;
+    color:#dbe6ff;
+    max-width:62ch;
+    margin:0 0 26px;
+  }
+  .meta{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:1px;
+    background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .meta div{background:rgba(10,30,66,.55);padding:12px 16px}
+  .meta dt{
+    font-size:.68rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:#9fb6e8;
+    font-weight:700;
+    margin:0 0 3px;
+  }
+  .meta dd{margin:0;font-size:.9rem;font-weight:600;color:#fff}
+
+  /* ---------- NAV ---------- */
+  nav.toc{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,.97);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.toc .wrap{display:flex;align-items:center;gap:10px}
+  nav.toc ul{
+    display:flex;gap:2px;list-style:none;margin:0;padding:8px 0;
+    overflow-x:auto;flex:1;
+    scrollbar-width:none;
+  }
+  nav.toc ul::-webkit-scrollbar{display:none}
+  nav.toc a{
+    display:block;padding:7px 12px;border-radius:999px;
+    color:var(--muted);text-decoration:none;
+    font-size:.84rem;font-weight:600;white-space:nowrap;
+    transition:background .15s, color .15s;
+  }
+  nav.toc a:hover{background:var(--blue-soft);color:var(--blue)}
+  .printbtn{
+    flex:none;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--navy);
+    font:inherit;font-size:.8rem;font-weight:700;
+    padding:7px 14px;border-radius:999px;cursor:pointer;
+    transition:background .15s, border-color .15s;
+  }
+  .printbtn:hover{background:var(--blue-soft);border-color:#c3d3f5}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:46px 0 6px}
+  h2{
+    font-size:1.45rem;line-height:1.25;
+    margin:0 0 6px;color:var(--navy);
+    display:flex;align-items:baseline;gap:12px;
+  }
+  h2 .num{
+    font-size:.78rem;font-weight:800;letter-spacing:.08em;
+    color:var(--green);background:var(--green-soft);
+    padding:3px 9px;border-radius:6px;flex:none;
+  }
+  .sub{color:var(--muted);margin:0 0 22px;max-width:78ch}
+  h3{font-size:1.06rem;margin:28px 0 8px;color:var(--navy)}
+  p{margin:0 0 14px}
+  ul.tight{margin:0 0 14px;padding-left:20px}
+  ul.tight li{margin-bottom:7px}
+
+  /* ---------- CARDS ---------- */
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    box-shadow:var(--shadow);
+  }
+  .card h4{margin:0 0 6px;font-size:1rem;color:var(--navy)}
+  .card p{margin:0 0 8px;font-size:.94rem}
+  .card p:last-child{margin-bottom:0}
+
+  .pill{
+    display:inline-block;font-size:.7rem;font-weight:800;
+    letter-spacing:.06em;text-transform:uppercase;
+    padding:4px 9px;border-radius:6px;
+  }
+  .pill.blue{background:var(--blue-soft);color:var(--blue)}
+  .pill.green{background:var(--green-soft);color:var(--green)}
+  .pill.grey{background:#eef1f6;color:var(--muted)}
+
+  /* ---------- STAT STRIP ---------- */
+  .stats{
+    display:grid;gap:12px;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    margin:0 0 20px;
+  }
+  .stat{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;text-align:center;box-shadow:var(--shadow);
+  }
+  .stat b{display:block;font-size:1.3rem;color:var(--navy);line-height:1.15}
+  .stat span{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+  /* ---------- DESIGN INSTRUMENTS ---------- */
+  .instruments-header {
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+    margin: 20px 0 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .instruments-header::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: #38bdf8;
+    border-radius: 50%;
+  }
+  .instrument-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  a.instrument-card {
+    display: block;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--navy);
+    border-radius: 8px;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-left-color 0.15s ease;
+    cursor: pointer;
+  }
+  a.instrument-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+    border-left-color: var(--blue);
+    background: #fff;
+  }
+  a.instrument-card h5 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    color: var(--navy);
+  }
+  a.instrument-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .click-hint {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin-top: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---------- DOCUMENT DETAILS ---------- */
+  .doc-section {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .doc-section h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--blue-soft);
+    padding-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .back-top {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .back-top:hover { color: var(--blue); }
+  
+  .toc-logic {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .toc-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .toc-step.if { border-left: 4px solid var(--navy); }
+  .toc-step.then { border-left: 4px solid var(--green); margin-left: 20px; }
+  .toc-step .step-label {
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .toc-step.if .step-label { color: var(--navy); }
+  .toc-step.then .step-label { color: var(--green); }
+
+  /* ---------- DELIVERABLE CARDS ---------- */
+  .dlv{display:grid;gap:16px}
+  .dlv .card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .dlv .head{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:14px 20px;
+    background:linear-gradient(90deg,#eef3fc,#f8fafd);
+    border-bottom:1px solid var(--line);
+  }
+  .dlv .ref{
+    font-weight:800;font-size:.8rem;color:#fff;background:var(--navy);
+    padding:3px 9px;border-radius:6px;letter-spacing:.04em;flex:none;
+  }
+  .dlv .head h4{margin:0;font-size:.98rem;flex:1;min-width:180px}
+  .dlv .body{padding:16px 20px 18px}
+  .dlv .body p{font-size:.93rem;margin-bottom:10px}
+  .dlv .accept{
+    font-size:.84rem;color:var(--muted);
+    border-top:1px dashed var(--line);padding-top:10px;margin-top:auto;
+  }
+  .dlv .accept strong{color:var(--navy)}
+
+  /* ---------- TABLES ---------- */
+  .tablewrap{
+    overflow-x:auto;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:#fff;
+    box-shadow:var(--shadow);
+    margin-bottom:14px;
+  }
+  table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:660px}
+  th,td{padding:12px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{
+    background:#eef2f9;color:var(--navy);
+    font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;font-weight:800;
+    white-space:nowrap;
+  }
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even) td{background:#fafbfe}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.on{background:var(--blue-soft) !important;color:var(--blue);font-weight:700;text-align:center}
+  td.off{text-align:center;color:#c3cad6}
+  .total td{background:var(--navy) !important;color:#fff;font-weight:800}
+
+  /* ---------- CALLOUTS ---------- */
+  .callout{
+    border-left:4px solid var(--green);
+    background:var(--green-soft);
+    padding:14px 18px;border-radius:0 12px 12px 0;
+    margin:0 0 18px;font-size:.93rem;
+  }
+  .callout.navy{border-color:var(--navy);background:var(--blue-soft)}
+  .callout strong{color:var(--navy)}
+  .callout p:last-child{margin-bottom:0}
+
+  /* ---------- PHASES ---------- */
+  .phases{display:grid;gap:14px}
+  .phase{
+    display:grid;grid-template-columns:110px 1fr;gap:18px;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 20px;box-shadow:var(--shadow);
+  }
+  .phase .when{
+    font-size:.78rem;font-weight:800;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--green);
+    border-right:2px solid var(--green-soft);padding-right:12px;
+  }
+  .phase h4{margin:0 0 5px;font-size:.98rem;color:var(--navy)}
+  .phase p{margin:0;font-size:.92rem}
+
+  /* ---------- STATUS ---------- */
+  .ok{color:var(--green);font-weight:800;white-space:nowrap}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top:56px;padding:30px 0 40px;
+    background:var(--navy);color:#b8c8e8;font-size:.86rem;
+  }
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+  footer strong{color:#fff}
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    nav.toc,.printbtn{display:none !important}
+    body{background:#fff;font-size:10.5pt;line-height:1.45}
+    .hero{background:#0d2a5c !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:28px 0 22px}
+    .hero::after{display:none}
+    .meta div{background:#12306b !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section{padding:22px 0 0;page-break-inside:auto}
+    h2{page-break-after:avoid;font-size:14pt}
+    h3{page-break-after:avoid}
+    .card,.tablewrap,.phase,.stat,.instrument-card,.doc-section{box-shadow:none;page-break-inside:avoid}
+    th,td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    footer{background:#0d2a5c !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;margin-top:26px}
+  }
+
+  @media (max-width:640px){
+    .phase{grid-template-columns:1fr;gap:8px}
+    .phase .when{border-right:none;border-bottom:2px solid var(--green-soft);padding:0 0 6px}
+    .hero{padding:40px 0 32px}
+    .instrument-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Response to Terms of Reference · November 2026</span>
+    <h1>CRAB Project Institutional &amp; MEL System Strengthening Consultancy</h1>
+    <p class="lede">
+      Supporting the Dominica National Conservation Trust Fund (DNCTF) under the Caribbean Biodiversity Fund (CBF) —
+      a pilot engagement to connect strategic planning, grant-making and performance measurement into one coherent,
+      low-cost, fully-owned MEL system.
+    </p>
+
+    <dl class="meta">
+      <div><dt>Contracting Authority</dt><dd>Caribbean Biodiversity Fund — Procurement Unit</dd></div>
+      <div><dt>Beneficiary Institution</dt><dd>Dominica National Conservation Trust Fund (DNCTF)</dd></div>
+      <div><dt>Lead Consultant</dt><dd>Butlington Cuthbert John, PMP</dd></div>
+      <div><dt>Specialized IT Partner</dt><dd>Dr. Thomas Plocoste, Ph.D., HDR — KaruSphère</dd></div>
+      <div><dt>Implementation Window</dt><dd>January – March 2027 (12 weeks / max. 45 days)</dd></div>
+      <div><dt>Financial Envelope</dt><dd>USD 15,000 fees + USD 11,250 reimbursable ceiling</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ============ NAV ============ -->
+<nav class="toc" aria-label="Section navigation">
+  <div class="wrap">
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#proposal">Proposal</a></li>
+      <li><a href="#methodology-details">Instruments</a></li>
+      <li><a href="#features">Deliverables</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#budget">Budget</a></li>
+      <li><a href="#compliance">Compliance</a></li>
+      <li><a href="#submission">Submission</a></li>
+    </ul>
+    <button class="printbtn" onclick="window.print()">Print / PDF</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ OVERVIEW ============ -->
+  <section id="overview">
+    <h2><span class="num">01</span> Project Overview</h2>
+    <p class="sub">What we are building, why it matters now, and the envelope within which it will be delivered.</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="pill blue">Project Name</span>
+        <h4 style="margin-top:10px">DNCTF Strategic Planning &amp; Institutional MEL System Strengthening</h4>
+        <p>A CRAB pilot that produces a results-oriented Strategic Plan, an institutional MEL Framework, a practitioner Guide/Toolkit in three languages, and a configured Excel/Sheets database and dashboard.</p>
+      </div>
+      <div class="card">
+        <span class="pill green">Team</span>
+        <h4 style="margin-top:10px">Lead Consultant + Specialized IT Partner</h4>
+        <p><strong>Butlington Cuthbert John, PMP</strong> — 35+ years in project management, IT systems delivery and financial management across the OECS. Certified PMP since 2010; private-sector IT entrepreneur since 1989; holds an <strong>Accounting degree</strong> and brings 15+ years of public and private sector client support experience.</p>
+        <p><strong>Dr. Thomas Plocoste, Ph.D., HDR</strong> — atmospheric modelling, data science and scientific programming specialist (KaruSphère, French Caribbean). Delivers the technical build, testing and documentation of the MEL database and dashboard under the Lead Consultant’s functional supervision, satisfying ToR §III.3.</p>
+      </div>
+    </div>
+
+    <h3>What Are We Building</h3>
+    <p>A <strong>fully institutionalized, low-tech-barrier MEL system for DNCTF</strong> that connects three things the Fund currently holds separately: its strategic plan, its grant-making operations, and its reporting obligations to CBF under the Conservation Finance MEL Framework. The system is built on Excel/Google Sheets — <strong>zero licensing overhead</strong> — with a configured relational data structure, automated KPI dashboard and standardized templates, so a lean DNCTF team can own and maintain it after the engagement ends.</p>
+
+    <h3>Why This Project — and Why Now</h3>
+    <p>DNCTF has crossed the threshold from a governance-building phase into active grant-making. In 2024 it approved foundational governance documents aligned with the <em>Standards of Practice for Conservation Trust Funds</em> and established a Technical Advisory Committee; in 2025 it finalized its Grant-Making Framework and prepared to launch its first call for proposals aligned with Dominica’s NBSAP. It has also developed a Gender Policy through the CORE project and participated in CRAB-supported MEL and gender assessments.</p>
+    <p>The gap is not commitment — it is <strong>system coherence</strong>. DNCTF’s strategic priorities (mainstreaming biodiversity into production landscapes and seascapes, sustaining protected area systems, and deepening collective knowledge) are not yet translated into a consistent results chain that feeds grant-level data upward into CBF Conservation Finance outcomes. Manual tracking and fragmented templates expose the Fund to fiduciary risk as its portfolio grows, and make aggregation at the CSFA level difficult. This assignment closes that gap <strong>at the pilot level</strong>, producing a replicable NCTF MEL model for the wider Architecture.</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="pill grey">Duration</span>
+        <h4 style="margin-top:10px">12 weeks, January – March 2027</h4>
+        <p>Aligned to ToR §VI and Appendix A. Effort is capped at <strong>45 working days</strong> across the three-month window (maximum 15 days/month), distributed according to ToR deliverable weighting.</p>
+      </div>
+      <div class="card">
+        <span class="pill grey">Budget</span>
+        <h4 style="margin-top:10px">USD 15,000 fees + up to USD 11,250 reimbursable</h4>
+        <p>Professional fees sit within the ToR maximum. Reimbursables cover the approved in-country mission, IT support and French/Spanish translation, funded against agreed scope and prior approval per ToR §VI. <strong>No line item exceeds the stated ceilings.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROPOSAL ============ -->
+  <section id="proposal">
+    <h2><span class="num">02</span> Your Proposal</h2>
+    <p class="sub">The overall objective, the strategic logic behind the approach, and the platform decision.</p>
+
+    <h3>Project Description</h3>
+    <p>The overall objective is to strengthen DNCTF’s strategic planning and institutional MEL capacity so that its priorities, grant-making and performance measurement align coherently with national biodiversity commitments, the CBF Conservation Finance Program and the CSFA. The engagement is designed around ToR §III’s four specific objectives and §V’s six tasks.</p>
+
+    <div class="callout navy">
+      <p><strong>Strategic logic — diagnose → align → build → institutionalize.</strong> The inception diagnostic (Task 1) establishes the MEL baseline and identifies which CORE MEAL templates and guidance can be harmonized into the DNCTF system rather than duplicated. The Strategic Plan update (Task 2) anchors DNCTF’s results framework in national priorities — particularly the NBSAP — while mapping relevant indicators to CBF Conservation Finance outcomes. The MEL Framework (Task 3) translates the results chain into measurable indicators, baselines, targets and data-quality requirements, and recommends specific revisions to DNCTF’s Operations and Grants Manual. The Guide/Toolkit/Database (Task 4) makes the framework operational. Capacity building and validation (Task 5) ensure staff and Board/Committee members can use and maintain the system, and two virtual sessions extend the approach to the wider NCTF network. Final reporting (Task 6) documents pilot lessons for CSFA-wide application.</p>
+    </div>
+
+    <h3>Design Instruments</h3>
+    <p>To ensure a rigorous, participatory, and results-oriented approach, our methodology is anchored in four core design instruments. <strong>Click any card below to view the actual draft frameworks.</strong></p>
+    
+    <div class="instruments-header">Core Methodology &amp; Design Tools</div>
+    <div class="instrument-grid">
+      <a href="#doc-toc" class="instrument-card">
+        <h5>Theory of Change</h5>
+        <p>Articulates the causal "if-then" pathways connecting DNCTF's strategic interventions and grant-making directly to national conservation and CBF outcomes.</p>
+        <span class="click-hint">View ToC Logic Model &rarr;</span>
+      </a>
+      <a href="#doc-results" class="instrument-card">
+        <h5>Results Framework</h5>
+        <p>Translates the Theory of Change into a structured hierarchy of measurable outcomes, indicators, baselines, and targets.</p>
+        <span class="click-hint">View Results Matrix &rarr;</span>
+      </a>
+      <a href="#doc-risk" class="instrument-card">
+        <h5>Risk Register</h5>
+        <p>A living tool to systematically identify, assess, and mitigate strategic, operational, and fiduciary risks that could impede the Fund's success.</p>
+        <span class="click-hint">View Risk Matrix &rarr;</span>
+      </a>
+      <a href="#doc-stakeholder" class="instrument-card">
+        <h5>Stakeholder Mapping</h5>
+        <p>Identifies all internal and external actors, defining their influence, interest, and engagement strategy to ensure participatory ownership.</p>
+        <span class="click-hint">View Stakeholder Matrix &rarr;</span>
+      </a>
+    </div>
+
+    <h3>Why an Excel/Sheets-First Architecture</h3>
+    <p>The ToR explicitly permits “an appropriate existing platform, such as Airtable or Google Sheets” and emphasizes low-cost, fit-for-purpose solutions (ToR §III.3). A configured Excel/Sheets relational system carries <strong>zero recurring licensing cost</strong>, is familiar to most NCTF staff, and can be handed over completely with full IP and credentials. Airtable remains an optional upgrade path if DNCTF later requires multi-user cloud access; the data structure will be designed to port cleanly.</p>
+
+    <h3>Why the Data Architecture Is Credible</h3>
+    <p>The MEL database is not being built by a generalist. The IT partner, <strong>Dr. Thomas Plocoste</strong>, has spent 15+ years designing production data pipelines — Python-based automated QA/QC routines for multi-sensor data fusion, relational time-series storage, Grafana dashboarding, and REST API layers — including as lead data architect of a <strong>12-station real-time sensor network</strong> funded under Interreg Caribbean (€1.14M). His doctoral and HDR research in stochastic modelling and statistical validation translates directly into the MEL Framework’s data-quality requirements, indicator calculation methodologies and verification logic under Appendix C.</p>
+  </section>
+
+  <!-- ============ METHODOLOGY DEEP DIVE ============ -->
+  <section id="methodology-details">
+    <h2><span class="num">03</span> Methodology Deep Dive</h2>
+    <p class="sub">The actual draft documents and frameworks that will be used and refined during the engagement.</p>
+
+    <!-- ToC Document -->
+    <div id="doc-toc" class="doc-section">
+      <h3>Document 1: Theory of Change (ToC) <a href="#proposal" class="back-top">&uarr; Back to summary</a></h3>
+      <p>The ToC maps the causal logic of the DNCTF strategy. It demonstrates how the proposed MEL system directly enables the Fund's ability to deliver conservation impact.</p>
+      
+      <div class="toc-logic">
+        <div class="toc-step if">
+          <span class="step-label">IF</span>
+          <div>DNCTF provides targeted grants and capacity building to local CSOs and government partners, and...</div>
+        </div>
+        <div class="toc-step if">
+          <span class="step-label">IF</span>
+          <div>Those partners implement effective conservation actions (e.g., protected area management, NBSAP alignment), and...</div>
+        </div>
+        <div class="toc-step if">
+          <span class="step-label">IF</span>
+          <div>DNCTF systematically tracks, validates, and reports on these outcomes using a standardized, fit-for-purpose MEL system (the output of this consultancy),</div>
+        </div>
+        <div class="toc-step then">
+          <span class="step-label">THEN</span>
+          <div><strong>Outcome 1:</strong> DNCTF demonstrates measurable progress toward its strategic priorities and CBF Conservation Finance targets.</div>
+        </div>
+        <div class="toc-step then">
+          <span class="step-label">THEN</span>
+          <div><strong>Outcome 2:</strong> The Fund secures diversified, sustained funding (CSFA, GCF, GEF) based on credible evidence and transparency.</div>
+        </div>
+        <div class="toc-step then">
+          <span class="step-label">THEN</span>
+          <div><strong>Impact:</strong> Dominica's critical ecosystems and biodiversity are maintained and restored, contributing to the Caribbean Sustainable Finance Architecture.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Framework Document -->
+    <div id="doc-results" class="doc-section">
+      <h3>Document 2: Draft Results Framework <a href="#proposal" class="back-top">&uarr; Back to summary</a></h3>
+      <p>This matrix translates the Theory of Change into measurable indicators. It will be operationalized in the Excel database.</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Result Level</th>
+              <th>Result Statement</th>
+              <th>Indicative Indicator(s)</th>
+              <th>Baseline / Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Impact</strong></td>
+              <td>Biodiversity and ecosystem services in Dominica are maintained and restored.</td>
+              <td>Hectares of critical habitat under improved management (aligned to NBSAP).</td>
+              <td>TBD in inception / Target: +10% by 2030.</td>
+            </tr>
+            <tr>
+              <td><strong>Outcome 1</strong></td>
+              <td>DNCTF operationalizes a coherent, results-oriented Strategic Plan aligned with CBF.</td>
+              <td>% of DNCTF strategic objectives with active, funded interventions.</td>
+              <td>0% / Target: 100% by end of 2027.</td>
+            </tr>
+            <tr>
+              <td><strong>Outcome 2</strong></td>
+              <td>Institutional MEL system fully integrated into DNCTF grant management.</td>
+              <td>% of active sub-grants reporting against MEL framework on time.</td>
+              <td>Current: Manual/Fragmented / Target: 95% data completeness.</td>
+            </tr>
+            <tr>
+              <td><strong>Output 1.1</strong></td>
+              <td>Validated Strategic Plan and MEL Framework.</td>
+              <td>Approved Strategic Plan document; Approved MEL Manual.</td>
+              <td>Draft / Target: Board-approved by Month 3.</td>
+            </tr>
+            <tr>
+              <td><strong>Output 1.2</strong></td>
+              <td>Configured Excel/Sheets MEL Database and Dashboard.</td>
+              <td>Functional database handed over with data dictionary and SOPs.</td>
+              <td>N/A / Target: 100% functional UAT by Month 3.</td>
+            </tr>
+            <tr>
+              <td><strong>Output 1.3</strong></td>
+              <td>DNCTF staff and Board trained on new MEL system.</td>
+              <td>Number of staff/Board members passing proficiency test (≥85%).</td>
+              <td>0 / Target: 100% of relevant staff.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Risk Register Document -->
+    <div id="doc-risk" class="doc-section">
+      <h3>Document 3: Draft Risk Register <a href="#proposal" class="back-top">&uarr; Back to summary</a></h3>
+      <p>Identifying potential barriers to success and the corresponding mitigation strategies to ensure the consultancy achieves its objectives.</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Risk ID</th>
+              <th>Category</th>
+              <th>Risk Description</th>
+              <th>Likelihood</th>
+              <th>Impact</th>
+              <th>Mitigation Strategy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>R01</td>
+              <td>Data Quality</td>
+              <td>Historical grant data is fragmented or missing, delaying database migration.</td>
+              <td>High</td>
+              <td>Medium</td>
+              <td>Phase 1 diagnostic will audit existing data. We will implement data cleansing protocols early. We will launch the system prioritizing new data and back-fill historical data iteratively.</td>
+            </tr>
+            <tr>
+              <td>R02</td>
+              <td>Capacity</td>
+              <td>High turnover of DNCTF staff or Board members during or immediately after the assignment.</td>
+              <td>Medium</td>
+              <td>High</td>
+              <td>Deliver comprehensive Standard Operating Procedures (SOPs) and video walkthroughs. Train multiple team members (train-the-trainer approach) to ensure redundancy.</td>
+            </tr>
+            <tr>
+              <td>R03</td>
+              <td>Technical</td>
+              <td>Excel/Sheets file corruption or version control issues due to multiple users.</td>
+              <td>Low</td>
+              <td>High</td>
+              <td>Implement strict file-protection rules and role-based access. Use Google Sheets (cloud-based, version history) as the primary suggested platform. Set up automated scheduled backups.</td>
+            </tr>
+            <tr>
+              <td>R04</td>
+              <td>Timeline</td>
+              <td>Delays in scheduling the in-country mission or stakeholder validation sessions.</td>
+              <td>Medium</td>
+              <td>Medium</td>
+              <td>Establish a locked calendar in Week 1 (Inception). Prepare parallel virtual delivery options if travel is restricted.</td>
+            </tr>
+            <tr>
+              <td>R05</td>
+              <td>Fiduciary</td>
+              <td>Budget overrun on reimbursable expenses (travel, translation).</td>
+              <td>Low</td>
+              <td>Medium</td>
+              <td>Fixed-price professional fees. Reimbursable costs are capped at $11,250 and require prior approval from CBF before expenditure.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Stakeholder Mapping Document -->
+    <div id="doc-stakeholder" class="doc-section">
+      <h3>Document 4: Stakeholder Mapping <a href="#proposal" class="back-top">&uarr; Back to summary</a></h3>
+      <p>Defining how we will engage different actors to ensure the Strategic Plan and MEL Framework are adopted and used.</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Stakeholder Group</th>
+              <th>Influence</th>
+              <th>Interest</th>
+              <th>Engagement Strategy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>DNCTF Board &amp; Technical Advisory Committee</strong></td>
+              <td>High</td>
+              <td>High</td>
+              <td><strong>Manage Closely.</strong> Participatory workshops for strategy validation; regular updates on MEL design; final sign-off on frameworks.</td>
+            </tr>
+            <tr>
+              <td><strong>CBF / CRAB Project Team</strong></td>
+              <td>High</td>
+              <td>High</td>
+              <td><strong>Manage Closely.</strong> Align indicators with CF MEL Framework; submit monthly progress reports; ensure compliance with ToR and budget.</td>
+            </tr>
+            <tr>
+              <td><strong>DNCTF Management &amp; Program Staff</strong></td>
+              <td>High</td>
+              <td>High</td>
+              <td><strong>Manage Closely.</strong> Co-design the Excel database; hands-on training (UAT); ensure they have full ownership and capacity post-consultancy.</td>
+            </tr>
+            <tr>
+              <td><strong>Dominica Ministry of Environment / NBSAP Focal Points</strong></td>
+              <td>High</td>
+              <td>Medium</td>
+              <td><strong>Keep Satisfied.</strong> Consult during the strategic alignment phase to ensure DNCTF grants map directly to national biodiversity targets.</td>
+            </tr>
+            <tr>
+              <td><strong>Local NGOs / Sub-grantees</strong></td>
+              <td>Low</td>
+              <td>High</td>
+              <td><strong>Keep Informed.</strong> Provide standardized reporting templates; training on new MEL data collection requirements during the roll-out phase.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES / DELIVERABLES ============ -->
+  <section id="features">
+    <h2><span class="num">04</span> Features — How the Work Is Implemented</h2>
+    <p class="sub">Six deliverables (D1–D6) mapped directly to ToR §V tasks, with effort allocations drawn from ToR §VI.</p>
+
+    <div class="dlv">
+
+      <article class="card">
+        <div class="head">
+          <span class="ref">D1</span>
+          <h4>Inception Report &amp; Institutional Diagnostic</h4>
+          <span class="pill grey">3 days · 12%</span>
+        </div>
+        <div class="body">
+          <p>Structured consultations with DNCTF management and CBF focal points; document review of the CBF Institutional MEL Framework, Conservation Finance MEL Framework, DNCTF draft Operations and Grants Framework, and CORE MEAL templates; MEL baseline and priority-strengthening areas for DNCTF.</p>
+          <div class="accept"><strong>Deliverable:</strong> Inception Report including methodology, detailed work plan, stakeholder engagement plan, document review and preliminary institutional/MEL diagnostic for DNCTF.</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="head">
+          <span class="ref">D2</span>
+          <h4>Updated DNCTF Strategic Plan</h4>
+          <span class="pill grey">3 days · 12%</span>
+        </div>
+        <div class="body">
+          <p>Participatory process with the DNCTF team, relevant Board members and the Technical Advisory Committee. The plan addresses every minimum requirement in <strong>Appendix B</strong>: strategic context and institutional assessment; vision/mission/priorities; alignment with NBSAP and the CBF Conservation Finance Program; conservation and grant-making priorities; institutional strengthening; financial sustainability and resource mobilization; a results framework with indicators, baselines, targets and means of verification; implementation framework; risk management; and a monitoring-review-adaptation mechanism.</p>
+          <p><strong>Key inclusions:</strong> A participatory <strong>Theory of Change</strong> mapping the causal pathways from DNCTF grants to national priorities, and a comprehensive <strong>Risk Register</strong> identifying strategic and implementation risks with mitigation measures.</p>
+          <div class="accept"><strong>Deliverable:</strong> DNCTF Strategic Plan compliant with Appendix B, including results framework, baselines, targets, means of verification, implementation timeframe and institutional responsibilities.</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="head">
+          <span class="ref">D3</span>
+          <h4>Institutional MEL Framework &amp; Operations/Grants Manual Revisions</h4>
+          <span class="pill grey">4 days · 16%</span>
+        </div>
+        <div class="body">
+          <p>The MEL Framework meets all <strong>Appendix C</strong> requirements: purpose and scope; results architecture; indicator framework with definitions and disaggregation (sex, youth, ecosystem type where applicable); baselines and targets; data collection and verification; reporting framework; roles and responsibilities; data management — including informed consent at the point of collection, role-based access, data custodian designation, retention and secure deletion; learning and adaptive management; operational integration provisions; and evaluation/review requirements.</p>
+          <div class="accept"><strong>Deliverable:</strong> Institutional MEL Framework compliant with Appendix C, plus <strong>draft revisions to DNCTF’s Operations and Grants Manual</strong> specifying where and how MEL requirements enter the grant-management cycle (application screening, contracting, progress reporting, close-out).</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="head">
+          <span class="ref">D4</span>
+          <h4>NCTF MEL Guide, Toolkit &amp; Database</h4>
+          <span class="pill grey">10 days · 40%</span>
+        </div>
+        <div class="body">
+          <p>A practitioner-oriented Guide and Toolkit with standardized templates and a <strong>configured Excel/Sheets relational database and KPI dashboard</strong>. Includes data dictionary, user guidance, automated calculations where feasible, and a resource integration matrix identifying CORE MEAL resources retained, adapted, integrated or superseded. The complete package is delivered in <strong>English, French and Spanish</strong> to support wider NCTF applicability.</p>
+          <p><strong>Technical build:</strong> Dr. Thomas Plocoste configures the relational data structure, validation rules, formula logic, dashboard and documentation under the Lead Consultant’s functional specifications and quality assurance. His native French fluency supports the French-language package directly; Spanish is delivered through the approved translation line.</p>
+          <div class="accept"><strong>Deliverable:</strong> NCTF MEL Guide and Toolkit; integration matrix; configured MEL Database/Tracker and dashboard; standardized MEL and reporting templates; data dictionary and user guidance — in English, French and Spanish.</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="head">
+          <span class="ref">D5</span>
+          <h4>Capacity Building, Validation &amp; Institutionalization</h4>
+          <span class="pill grey">6 days · 12%</span>
+        </div>
+        <div class="body">
+          <p>Three business days in-person and three business days virtual with DNCTF: validation of the Strategic Plan and MEL Framework, piloting and refinement of the Guide/Toolkit/Database, and hands-on role-based training. Two additional virtual sessions engage the wider NCTF network, demonstrating the framework and gathering feedback on applicability.</p>
+          <div class="accept"><strong>Deliverable:</strong> Three days in-person and three days virtual validation/training with DNCTF; two virtual sessions engaging the wider NCTF network; training and validation materials with session documentation (participation, key feedback, agreed revisions, follow-up actions).</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="head">
+          <span class="ref">D6</span>
+          <h4>Final Consultancy Report &amp; Recommendations</h4>
+          <span class="pill grey">2 days · 8%</span>
+        </div>
+        <div class="body">
+          <p>Consolidated pilot findings, institutional improvements, lessons learned, remaining capacity requirements, and recommendations for adapting the strategic planning and MEL approach across the wider NCTF network and CSFA.</p>
+          <div class="accept"><strong>Deliverable:</strong> Final Consultancy Report including pilot findings, lessons learned, recommendations and proposed considerations for wider application across the Architecture.</div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section id="team">
+    <h2><span class="num">05</span> Team Description</h2>
+    <p class="sub">An explicit division of responsibility between MEL ownership and technical build.</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="pill blue">Lead Consultant</span>
+        <h4 style="margin-top:10px">Butlington Cuthbert John, PMP</h4>
+        <p>Brings the exact profile the ToR requires: a senior Caribbean consultant with <strong>over 35 years of IT and project management experience</strong>, a PMP credential since 2010, and direct experience delivering training in strategic and business management.</p>
+        <p>His background as a private-sector IT entrepreneur — combined with an <strong>Accounting degree</strong> and 15+ years of QuickBooks Pro Advisory support to public and private sector clients — means he is not a MEL theorist outsourcing the technical build. He can specify, supervise and quality-assure the Excel/Sheets database himself, while Dr. Plocoste provides dedicated build capacity. His accounting and financial management grounding is directly relevant to DNCTF’s fiduciary and grant-reporting obligations.</p>
+      </div>
+
+      <div class="card">
+        <span class="pill green">Specialized IT &amp; Data Architecture Partner</span>
+        <h4 style="margin-top:10px">Dr. Thomas Plocoste, Ph.D., HDR</h4>
+        <p>Expert in atmospheric modelling, data science and scientific programming, based in Guadeloupe (French Caribbean). Founder of <strong>KaruSphère</strong>, a private research laboratory, and of <strong>AIRANNOV</strong>, a SaaS atmospheric-intelligence spin-off with a Python backend, REST API layer and React dashboard.</p>
+        <p><strong>Doctoral and research credentials:</strong> Ph.D. (2013) in atmospheric pollutant dispersion modelling — HYSPLIT-coupled Python scripts validated statistically against in-situ sensor arrays; HDR (2022) on stochastic models of tropical aerosols; <strong>46 peer-reviewed papers</strong> and 18 international conferences. His research applies Kalman filtering and ARIMA time-series methods to environmental data, which maps directly onto the MEL Framework’s indicator calculation methodologies, verification logic and data-quality requirements.</p>
+        <p><strong>Programming and systems delivery:</strong> 15+ years coding in Python, R and MATLAB; automated QA/QC pipelines for multi-sensor data fusion; relational time-series storage (InfluxDB) with Grafana dashboards; Git/GitHub, Docker, Linux HPC and REST API design; edge data loggers (Raspberry Pi, Arduino, LoRaWAN/MQTT). Lead data architect for the <strong>12-station CARIAN real-time monitoring network</strong> (Interreg Caribbean, €1.14M), including its dashboard and alert system.</p>
+        <p><strong>Languages:</strong> French (native) — directly supports the French MEL package; English (professional); Spanish (intermediate, supplemented by the approved translation line).</p>
+      </div>
+    </div>
+
+    <h3>Why This Pairing Works</h3>
+    <div class="stats">
+      <div class="stat"><b>35+</b><span>Years PM &amp; IT — Lead</span></div>
+      <div class="stat"><b>15+</b><span>Years coding — IT partner</span></div>
+      <div class="stat"><b>46</b><span>Peer-reviewed papers</span></div>
+      <div class="stat"><b>12</b><span>Station IoT network led</span></div>
+      <div class="stat"><b>Ph.D. + HDR</b><span>Doctoral research</span></div>
+    </div>
+    <p>The division of responsibility is explicit and satisfies ToR §III.3 and evaluation criterion 8: the Lead Consultant owns the MEL requirements, indicator definitions, data-structure logic and acceptance testing; Dr. Plocoste executes the configuration, formula logic, dashboard build and documentation under that supervision. Neither role is theoretical — both partners have personally built and handed over working systems.</p>
+  </section>
+
+  <!-- ============ TIMELINE ============ -->
+  <section id="timeline">
+    <h2><span class="num">06</span> Timeline, Milestones and Deliverables</h2>
+    <p class="sub">Four phases across 12 weeks, with payment triggers tied to CBF acceptance.</p>
+
+    <div class="phases">
+      <div class="phase">
+        <div class="when">Phase I<br>Weeks 1–3</div>
+        <div>
+          <h4>Inception &amp; Diagnostic</h4>
+          <p><strong>D1 — Inception Report:</strong> methodology, detailed work plan, stakeholder engagement plan, document review, and preliminary institutional/MEL diagnostic for DNCTF. <em>Effort: 3 days (12%). Payment trigger: CBF acceptance of D1.</em></p>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="when">Phase II<br>Weeks 4–8</div>
+        <div>
+          <h4>Strategic Plan &amp; MEL Framework</h4>
+          <p><strong>D2 — Updated Strategic Plan</strong> compliant with Appendix B, including Theory of Change and Risk Register. <em>3 days (12%).</em><br>
+             <strong>D3 — Institutional MEL Framework</strong> compliant with Appendix C, plus draft revisions to the DNCTF Operations and Grants Manual integrating MEL requirements. <em>4 days (16%).</em><br>
+             <em>Payment trigger: CBF acceptance of D2 and D3.</em></p>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="when">Phase III<br>Weeks 6–11</div>
+        <div>
+          <h4>Guide, Toolkit &amp; Database</h4>
+          <p><strong>D4 — NCTF MEL Guide and Toolkit;</strong> integration matrix; configured MEL Database/Tracker and dashboard; standardized templates; data dictionary and user guidance; complete English/French/Spanish packages. <em>10 days (40%). Technical build by Dr. Plocoste under Lead Consultant QA.</em><br>
+             <em>Payment trigger: CBF acceptance of D4 and successful functional testing with DNCTF.</em></p>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="when">Phase IV<br>Weeks 9–12</div>
+        <div>
+          <h4>Validation, Capacity Building &amp; Final Reporting</h4>
+          <p><strong>D5 —</strong> Three days in-person + three days virtual validation/training with DNCTF; two virtual NCTF network sessions; training/validation materials and session documentation. <em>6 days (12%).</em><br>
+             <strong>D6 — Final Consultancy Report</strong> with pilot findings, lessons, recommendations and CSFA-wide considerations. <em>2 days (8%).</em><br>
+             <em>Payment trigger: CBF acceptance of D5 and D6, and confirmation of IP/credential handover to DNCTF.</em></p>
+        </div>
+      </div>
+    </div>
+
+    <h3>Indicative Work Plan (Aligned to ToR Appendix A)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Deliverable</th>
+            <th style="text-align:center">Jan 2027</th>
+            <th style="text-align:center">Feb 2027</th>
+            <th style="text-align:center">Mar 2027</th>
+            <th style="text-align:right">Effort</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>D1</strong> — Inception &amp; Diagnostic</td><td class="on">●</td><td class="off">—</td><td class="off">—</td><td class="num">3 days</td></tr>
+          <tr><td><strong>D2</strong> — Strategic Plan Update</td><td class="on">●</td><td class="on">●</td><td class="off">—</td><td class="num">3 days</td></tr>
+          <tr><td><strong>D3</strong> — MEL Framework &amp; Manual Revisions</td><td class="off">—</td><td class="on">●</td><td class="on">●</td><td class="num">4 days</td></tr>
+          <tr><td><strong>D4</strong> — Guide, Toolkit &amp; Database (EN/FR/ES)</td><td class="off">—</td><td class="on">●</td><td class="on">●</td><td class="num">10 days</td></tr>
+          <tr><td><strong>D5</strong> — Capacity Building &amp; Validation</td><td class="off">—</td><td class="on">●</td><td class="on">●</td><td class="num">6 days</td></tr>
+          <tr><td><strong>D6</strong> — Final Report &amp; Recommendations</td><td class="off">—</td><td class="off">—</td><td class="on">●</td><td class="num">2 days</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.86rem;color:var(--muted)"><em>Subject to refinement during inception. In-country mission timing to be confirmed with DNCTF and CBF.</em></p>
+  </section>
+
+  <!-- ============ BUDGET ============ -->
+  <section id="budget">
+    <h2><span class="num">07</span> Time and Price Estimate</h2>
+    <p class="sub">Fixed-price professional fees broken down by deliverable, with a separate reimbursable envelope.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cost Category</th>
+            <th style="text-align:right">Amount (USD)</th>
+            <th>Basis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Professional Fees</strong></td><td class="num"><strong>15,000</strong></td><td>Fixed-price, broken down by D1–D6 per ToR deliverable weighting</td></tr>
+          <tr><td>Reimbursable — In-country mission travel</td><td class="num">Within 11,250 ceiling</td><td>Prior approval; CBF procedures; supporting documentation</td></tr>
+          <tr><td>Reimbursable — IT support (Dr. Thomas Plocoste)</td><td class="num">Within 11,250 ceiling</td><td>Agreed scope and approved costs</td></tr>
+          <tr><td>Reimbursable — French/Spanish translation</td><td class="num">Within 11,250 ceiling</td><td>Agreed scope and approved costs</td></tr>
+          <tr class="total"><td>Total Reimbursable Ceiling</td><td class="num">11,250</td><td>Separate from professional fees</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p><strong>Financial proposal commitment.</strong> The financial proposal submitted with this response provides the fixed-price fee breakdown by deliverable and the separate reimbursable breakdown, as required by ToR §VIII. Professional fees do not exceed the USD 15,000 maximum; reimbursable costs do not exceed the USD 11,250 ceiling.</p>
+    </div>
+  </section>
+
+  <!-- ============ COMPLIANCE ============ -->
+  <section id="compliance">
+    <h2><span class="num">08</span> Compliance Crosswalk</h2>
+    <p class="sub">Every ToR requirement traced to a specific deliverable in this response.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ToR Requirement</th>
+            <th>Where Addressed</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>§III.1 — Strategic Plan update, participatory, aligned to national / CF / CSFA priorities</td><td>D2; Appendix B components explicitly covered</td><td class="ok">✓ Direct</td></tr>
+          <tr><td>§III.2 — MEL Frameworks + Operations/Grants Manual review</td><td>D3; Appendix C components explicitly covered</td><td class="ok">✓ Direct</td></tr>
+          <tr><td>§III.2.a — Strategic/results alignment DNCTF ↔ CBF</td><td>D2 results framework maps to CF indicators; D3 reporting framework links to CBF</td><td class="ok">✓ Direct</td></tr>
+          <tr><td>§III.2.b — Standardization + NCTF-specific indicators</td><td>D3 indicator framework: common CBF-aligned plus DNCTF-specific</td><td class="ok">✓ Direct</td></tr>
+          <tr><td>§III.3 — MEL Guide/Toolkit; Excel/Sheets database; dashboard; data dictionary; IT subcontract permitted</td><td>D4; Dr. Thomas Plocoste (Ph.D., HDR) as IT partner under Lead Consultant oversight</td><td class="ok">✓ Direct</td></tr>
+          <tr><td>§III.4 — Capacity building, Board/Committee participation, ownership</td><td>D5 in-person + virtual validation/training; D2/D3 participatory process</td><td class="ok">✓ Direct</td></tr>
+          <tr><td>§V Task 5 — 3 days in-person + 3 days virtual DNCTF; 2 virtual NCTF sessions</td><td>D5</td><td class="ok">✓ Direct</td></tr>
+          <tr><td>§VI — Budget: max USD 15,000 fees; USD 11,250 reimbursable</td><td>Financial proposal within ceilings</td><td class="ok">✓ Compliant</td></tr>
+          <tr><td>§VII.c — Strategic planning, ToC, results frameworks, KPIs</td><td>D2 (includes explicit Theory of Change and Risk Register development)</td><td class="ok">✓ Direct</td></tr>
+          <tr><td>§VII.d — MEL data systems, dashboard, IT oversight, work samples</td><td>D4; Lead Consultant supervises Dr. Plocoste; portfolio: CARIAN network dashboard, AIRANNOV REST API/React dashboard, Python QA/QC pipelines</td><td class="ok">✓ Direct</td></tr>
+          <tr><td>§VII.f — Participatory processes with Board/committees</td><td>D2 + D5</td><td class="ok">✓ Direct</td></tr>
+          <tr><td>Appendix B — 10 Strategic Plan components</td><td>D2 covers all 10, including explicit Theory of Change and Risk Register</td><td class="ok">✓ Compliant</td></tr>
+          <tr><td>Appendix C — 11 MEL Framework components</td><td>D3 covers all 11</td><td class="ok">✓ Compliant</td></tr>
+          <tr><td>EN/FR/ES deliverables</td><td>D4 complete in three languages; French native fluency on the IT partner side</td><td class="ok">✓ Direct</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ SUBMISSION ============ -->
+  <section id="submission">
+    <h2><span class="num">09</span> Submission Note</h2>
+    <p>This response is structured to accompany the required documents under ToR §VIII:</p>
+    <ul class="tight">
+      <li><strong>Technical proposal</strong> — maximum 5 pages, excluding annexes: understanding of the ToR, proposed methodology, work plan and team composition.</li>
+      <li><strong>Consultant’s CV</strong> — maximum 3 pages (Lead Consultant). The CV of the specialized IT partner, Dr. Thomas Plocoste, is provided as a supporting annex.</li>
+      <li><strong>Financial proposal</strong> — in United States Dollars, presented as a fixed-price budget broken down by deliverables, with a separate breakdown of fees for reimbursement (travel, IT and translation).</li>
+    </ul>
+
+    <div class="callout">
+      <p><strong>Submission details.</strong> Email to <strong>procurement@caribbeanbiodiversityfund.org</strong> with subject line <strong>“Proposal - CRAB DNCTF MEL Consultancy”</strong> by <strong>21 December 2026, 5:00 PM AST</strong>. Late submissions are automatically eliminated. Clarification questions are due by <strong>9 December 2026</strong> to the same address, using the subject line <em>“Questions: CRAB DNCTF MEL Consultancy.”</em></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div><strong>CRAB Project Institutional &amp; MEL System Strengthening Consultancy</strong> · Response to ToR (November 2026)</div>
+    <div>Prepared by Butlington Cuthbert John, PMP · with Dr. Thomas Plocoste, Ph.D., HDR (KaruSphère)</div>
+  </div>
+</footer>
+
+</body>
+</html>
